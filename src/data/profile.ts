@@ -1,0 +1,3 @@
+export const profile = { name: 'Benjamín Omori Riffo', shortName: 'Benjamín Omori', role: 'Ingeniero en Informática', email: 'benjariffo26@gmail.com', phone: '+56 9 4260 2329', github: '', linkedin: '' };
+export const navigation = [{id:'inicio',label:'Inicio'},{id:'sobre-mi',label:'Sobre mí'},{id:'habilidades',label:'Habilidades'},{id:'experiencia',label:'Experiencia'},{id:'proyectos',label:'Proyectos'},{id:'servicios',label:'Servicios'},{id:'contacto',label:'Contacto'}];
+export const professionalAreas = ['Desarrollo web', 'Aplicaciones', 'Bases de datos', 'Ciberseguridad', 'Redes y soporte TI', 'Gestión tecnológica'];
