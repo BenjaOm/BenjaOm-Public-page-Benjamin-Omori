@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { X, ExternalLink, Github, Check } from 'lucide-react';
+import { X, ExternalLink, Github, Check, Circle } from 'lucide-react';
 import type { Project } from '@/types/project';
 
 interface ProjectModalProps {
@@ -66,6 +66,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     displayHostname = project.title;
   }
 
+  const FeatureIcon = project.status === 'En desarrollo' ? Circle : Check;
   const paragraphs = project.longDescription.split('\n\n').filter(Boolean);
 
   return (
@@ -80,6 +81,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       <div
         ref={modalRef}
         className="project-modal-dialog"
+        style={{ '--project-accent': project.accentColor ?? '#3B82F6' } as CSSProperties}
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-project-title"
@@ -111,6 +113,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 alt={`Vista previa de ${project.title}`}
                 width={1280}
                 height={720}
+                style={{ objectPosition: project.imagePosition ?? 'center' }}
                 priority
               />
             </div>
@@ -161,7 +164,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <h3 className="project-modal-section-title">Tecnologías</h3>
                 <div className="project-modal-techs">
-                  {project.technologies.map((tech) => (
+                  {[...new Set(project.primaryTechnologies ?? project.technologies)].map((tech) => (
                     <span key={tech} className="project-tech-pill">
                       {tech}
                     </span>
@@ -171,7 +174,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {/* Stack técnico / Arquitectura (si aplica, e.g. RedTattoo) */}
-            {project.architecture && (
+            {project.developmentType === 'Full Stack' && project.architecture && (
               <div>
                 <h3 className="project-modal-section-title">Stack técnico</h3>
                 <dl className="project-architecture-grid">
@@ -219,10 +222,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.features && project.features.length > 0 && (
               <div>
                 <h3 className="project-modal-section-title">Características</h3>
+                {project.featuresNote && <p className="project-features-note">{project.featuresNote}</p>}
                 <ul className="project-features-list">
                   {project.features.map((feature) => (
                     <li key={feature}>
-                      <Check size={14} className="project-feature-check" aria-hidden="true" />
+                      <FeatureIcon size={14} className="project-feature-check" aria-hidden="true" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -239,7 +243,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="project-modal-btn-primary"
                 aria-label={`Visitar proyecto ${project.title} (abre en nueva pestaña)`}
               >
-                Visitar proyecto <ExternalLink size={16} aria-hidden="true" />
+                {project.developmentType === 'Full Stack' ? 'Visitar aplicación' : 'Visitar proyecto'} <ExternalLink size={16} aria-hidden="true" />
               </a>
 
               {project.githubUrl && (

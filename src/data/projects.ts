@@ -10,6 +10,9 @@ export const projects: Project[] = [
     status: 'En desarrollo',
     featured: true,
     image: '/projects/redtattoo.webp',
+    imagePosition: 'center top',
+    accentColor: '#FFB45E',
+    featuresNote: 'Alcance del proyecto en desarrollo. La disponibilidad de estas funcionalidades puede variar en la demo actual.',
     demoUrl: 'https://redtattoo.netlify.app/',
     description:
       'Marketplace Full Stack diseñado para conectar tatuadores y clientes mediante perfiles profesionales, portafolios, ubicación, estilos de tatuaje y herramientas de descubrimiento.',
@@ -63,8 +66,10 @@ export const projects: Project[] = [
     category: 'Landing Page',
     subcategory: 'Sitio comercial',
     status: 'Publicado',
-    featured: false,
+    featured: true,
     image: '/projects/torqueone-garage.webp',
+    imagePosition: 'center center',
+    accentColor: '#F97316',
     demoUrl: 'https://tallermecanico-demo01.netlify.app/',
     description:
       'Landing page Frontend para un taller mecánico multimarca, enfocada en presentar servicios, transmitir confianza y facilitar la solicitud de revisiones.',
@@ -103,6 +108,8 @@ export const projects: Project[] = [
     status: 'Publicado',
     featured: false,
     image: '/projects/psicologia.webp',
+    imagePosition: 'center top',
+    accentColor: '#2A8077',
     demoUrl: 'https://psicologia-landing-demo.netlify.app/',
     description:
       'Landing page Frontend orientada a psicólogos y profesionales de la salud mental para presentar servicios, especialidades e información de contacto.',

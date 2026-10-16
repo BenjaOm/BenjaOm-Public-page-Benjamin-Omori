@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import { ExternalLink, Eye, Github } from 'lucide-react';
 import type { Project } from '@/types/project';
 
@@ -10,10 +11,10 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onSelect }: ProjectCardProps) {
-  const displayTechnologies = project.primaryTechnologies ?? project.technologies;
+  const displayTechnologies = [...new Set(project.primaryTechnologies ?? project.technologies)];
 
   return (
-    <article className="project-card">
+    <article className="project-card" style={{'--project-accent': project.accentColor ?? '#3B82F6'} as CSSProperties}>
       <button
         type="button"
         className="project-card-image-wrap"
@@ -27,7 +28,9 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           height={405}
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           loading="lazy"
+          style={{ objectPosition: project.imagePosition ?? 'center' }}
         />
+        {project.featured && <span className="project-featured-badge">Destacado</span>}
       </button>
 
       <div className="project-card-body">
@@ -99,7 +102,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
               className="project-btn-demo"
               aria-label={`Ver proyecto ${project.title} en vivo (abre en nueva pestaña)`}
             >
-              Ver proyecto <ExternalLink size={14} aria-hidden="true" />
+              Visitar proyecto <ExternalLink size={14} aria-hidden="true" />
             </a>
           </div>
         </div>

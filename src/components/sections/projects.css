@@ -31,7 +31,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
@@ -423,7 +423,7 @@
 .project-modal-classification {
   font-size: 13px;
   color: #94A3B8;
-  margin-top: -12px;
+  margin-top: 8px;
 }
 
 .project-modal-description {
@@ -601,3 +601,19 @@
     transform: none !important;
   }
 }
+
+/* Acentos y ajustes exclusivos de Proyectos. */
+.project-card{border-top-color:var(--project-accent,#1E3A5F)}
+.project-card:hover{border-color:var(--project-accent,#2563EB)}
+.badge-dev-type.full-stack{border-color:var(--project-accent,#FFB45E);background:color-mix(in srgb,var(--project-accent,#FFB45E) 12%,transparent)}
+.badge-status-dot.in-dev{background:var(--project-accent,#FFB45E)}
+.project-featured-badge{position:absolute;top:12px;left:12px;padding:4px 8px;border:1px solid var(--project-accent);background:#0A1929ed;color:#F8FAFC;border-radius:5px;font-size:11px;text-transform:uppercase}
+.project-modal-image-card{border-top-color:var(--project-accent)}
+.project-modal-right,.project-modal-left{min-width:0}
+.project-modal-right{padding-top:66px}
+.project-modal-close{width:44px;height:44px}
+.project-card-actions{flex-wrap:wrap}
+.project-btn-details,.project-btn-demo{min-height:44px}
+.project-features-note{font-size:12px;line-height:1.6;color:#94A3B8;margin-bottom:14px}
+.project-modal-title,.project-arch-item dd{overflow-wrap:anywhere}
+@media(max-width:960px){.project-modal-left{padding-top:66px}.project-modal-right{padding-top:20px}}

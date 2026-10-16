@@ -13,6 +13,9 @@ export interface Project {
   description: string;
   longDescription: string;
   image: string;
+  imagePosition?: string;
+  accentColor?: string;
+  featuresNote?: string;
   technologies: string[];
   primaryTechnologies?: string[];
   category: string;

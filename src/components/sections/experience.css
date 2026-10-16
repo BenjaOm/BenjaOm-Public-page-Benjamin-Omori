@@ -1,0 +1,6 @@
+.complementary-experience{margin-top:28px;border-top:1px solid var(--border);padding-top:18px}
+.complementary-experience summary{cursor:pointer;min-height:44px;font-size:15px;color:var(--light-blue);padding:8px 0}
+.complementary-experience summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.complementary-experience .timeline{margin-top:22px}
+.certification-card>div{min-width:0}
+.certification-card h3{overflow-wrap:anywhere;line-height:1.5}
