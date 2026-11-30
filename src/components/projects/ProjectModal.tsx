@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, type CSSProperties } from 'react';
-import Image from 'next/image';
-import { X, ExternalLink, Github, Check, Circle } from 'lucide-react';
-import type { Project } from '@/types/project';
+import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
+import { X, ExternalLink, Github, Check, Circle } from "lucide-react";
+import type { Project } from "@/types/project";
 
 interface ProjectModalProps {
   project: Project;
@@ -17,23 +17,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   useEffect(() => {
     const previousActiveElement = document.activeElement as HTMLElement | null;
     const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 
     // Focus close button initially for accessibility
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         e.preventDefault();
         onClose();
         return;
       }
 
       // Simple focus trap
-      if (e.key === 'Tab' && modalRef.current) {
-        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
+      if (e.key === "Tab" && modalRef.current) {
+        const focusableElements =
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          );
         if (!focusableElements.length) return;
 
         const first = focusableElements[0];
@@ -49,11 +50,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown);
       previousActiveElement?.focus();
     };
   }, [onClose]);
@@ -66,8 +67,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     displayHostname = project.title;
   }
 
-  const FeatureIcon = project.status === 'En desarrollo' ? Circle : Check;
-  const paragraphs = project.longDescription.split('\n\n').filter(Boolean);
+  const FeatureIcon = project.status === "En desarrollo" ? Circle : Check;
+  const paragraphs = project.longDescription.split("\n\n").filter(Boolean);
 
   return (
     <div
@@ -81,7 +82,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       <div
         ref={modalRef}
         className="project-modal-dialog"
-        style={{ '--project-accent': project.accentColor ?? '#3B82F6' } as CSSProperties}
+        style={
+          {
+            "--project-accent": project.accentColor ?? "#3B82F6",
+          } as CSSProperties
+        }
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-project-title"
@@ -113,7 +118,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 alt={`Vista previa de ${project.title}`}
                 width={1280}
                 height={720}
-                style={{ objectPosition: project.imagePosition ?? 'center' }}
+                style={{ objectPosition: project.imagePosition ?? "center" }}
                 priority
               />
             </div>
@@ -125,7 +130,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="project-badges-row">
               <span
                 className={`badge-dev-type ${
-                  project.developmentType === 'Full Stack' ? 'full-stack' : 'frontend'
+                  project.developmentType === "Full Stack"
+                    ? "full-stack"
+                    : "frontend"
                 }`}
               >
                 {project.developmentType}
@@ -133,7 +140,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <span className="badge-status">
                 <span
                   className={`badge-status-dot ${
-                    project.status === 'En desarrollo' ? 'in-dev' : ''
+                    project.status === "En desarrollo" ? "in-dev" : ""
                   }`}
                   aria-hidden="true"
                 />
@@ -148,7 +155,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </h2>
               <div className="project-modal-classification">
                 {project.category}
-                {project.subcategory ? ` · ${project.subcategory}` : ''}
+                {project.subcategory ? ` · ${project.subcategory}` : ""}
               </div>
             </div>
 
@@ -164,7 +171,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <h3 className="project-modal-section-title">Tecnologías</h3>
                 <div className="project-modal-techs">
-                  {[...new Set(project.primaryTechnologies ?? project.technologies)].map((tech) => (
+                  {[
+                    ...new Set(
+                      project.primaryTechnologies ?? project.technologies,
+                    ),
+                  ].map((tech) => (
                     <span key={tech} className="project-tech-pill">
                       {tech}
                     </span>
@@ -174,59 +185,68 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {/* Stack técnico / Arquitectura (si aplica, e.g. RedTattoo) */}
-            {project.developmentType === 'Full Stack' && project.architecture && (
-              <div>
-                <h3 className="project-modal-section-title">Stack técnico</h3>
-                <dl className="project-architecture-grid">
-                  {project.architecture.frontend && (
-                    <div className="project-arch-item">
-                      <dt>Frontend</dt>
-                      <dd>{project.architecture.frontend}</dd>
-                    </div>
-                  )}
-                  {project.architecture.backend && (
-                    <div className="project-arch-item">
-                      <dt>Backend</dt>
-                      <dd>{project.architecture.backend}</dd>
-                    </div>
-                  )}
-                  {project.architecture.database && (
-                    <div className="project-arch-item">
-                      <dt>Base de datos</dt>
-                      <dd>{project.architecture.database}</dd>
-                    </div>
-                  )}
-                  {project.architecture.auth && (
-                    <div className="project-arch-item">
-                      <dt>Autenticación</dt>
-                      <dd>{project.architecture.auth}</dd>
-                    </div>
-                  )}
-                  {project.architecture.security && (
-                    <div className="project-arch-item">
-                      <dt>Seguridad</dt>
-                      <dd>{project.architecture.security}</dd>
-                    </div>
-                  )}
-                  {project.architecture.deployment && (
-                    <div className="project-arch-item">
-                      <dt>Deployment</dt>
-                      <dd>{project.architecture.deployment}</dd>
-                    </div>
-                  )}
-                </dl>
-              </div>
-            )}
+            {project.developmentType === "Full Stack" &&
+              project.architecture && (
+                <div>
+                  <h3 className="project-modal-section-title">Stack técnico</h3>
+                  <dl className="project-architecture-grid">
+                    {project.architecture.frontend && (
+                      <div className="project-arch-item">
+                        <dt>Frontend</dt>
+                        <dd>{project.architecture.frontend}</dd>
+                      </div>
+                    )}
+                    {project.architecture.backend && (
+                      <div className="project-arch-item">
+                        <dt>Backend</dt>
+                        <dd>{project.architecture.backend}</dd>
+                      </div>
+                    )}
+                    {project.architecture.database && (
+                      <div className="project-arch-item">
+                        <dt>Base de datos</dt>
+                        <dd>{project.architecture.database}</dd>
+                      </div>
+                    )}
+                    {project.architecture.auth && (
+                      <div className="project-arch-item">
+                        <dt>Autenticación</dt>
+                        <dd>{project.architecture.auth}</dd>
+                      </div>
+                    )}
+                    {project.architecture.security && (
+                      <div className="project-arch-item">
+                        <dt>Seguridad</dt>
+                        <dd>{project.architecture.security}</dd>
+                      </div>
+                    )}
+                    {project.architecture.deployment && (
+                      <div className="project-arch-item">
+                        <dt>Deployment</dt>
+                        <dd>{project.architecture.deployment}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+              )}
 
             {/* Características */}
             {project.features && project.features.length > 0 && (
               <div>
                 <h3 className="project-modal-section-title">Características</h3>
-                {project.featuresNote && <p className="project-features-note">{project.featuresNote}</p>}
+                {project.featuresNote && (
+                  <p className="project-features-note">
+                    {project.featuresNote}
+                  </p>
+                )}
                 <ul className="project-features-list">
                   {project.features.map((feature) => (
                     <li key={feature}>
-                      <FeatureIcon size={14} className="project-feature-check" aria-hidden="true" />
+                      <FeatureIcon
+                        size={14}
+                        className="project-feature-check"
+                        aria-hidden="true"
+                      />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -243,7 +263,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="project-modal-btn-primary"
                 aria-label={`Visitar proyecto ${project.title} (abre en nueva pestaña)`}
               >
-                {project.developmentType === 'Full Stack' ? 'Visitar aplicación' : 'Visitar proyecto'} <ExternalLink size={16} aria-hidden="true" />
+                {project.developmentType === "Full Stack"
+                  ? "Visitar aplicación"
+                  : "Visitar proyecto"}{" "}
+                <ExternalLink size={16} aria-hidden="true" />
               </a>
 
               {project.githubUrl && (
